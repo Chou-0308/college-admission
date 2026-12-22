@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>스타트 가이드 · 영화·영상과 처음 준비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261222a">
+<style>
+/* 스타트 가이드: 화면에서는 두 장, 인쇄하면 A4 2쪽 */
+.sg-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:28px;max-width:860px}
+.sg-top p{color:var(--muted);max-width:56ch}
+.sheet{max-width:860px;margin-top:24px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--accent);padding:28px 32px 30px}
+.sheet+.sheet{border-top-color:var(--sun)}
+.sheet h2{font-size:1.6rem;margin:0}
+.sheet .pg{font-size:.82rem;font-weight:700;color:var(--accent)}
+.sheet h3{font-size:1.1rem;font-weight:800;margin:24px 0 8px}
+.sheet p,.sheet li,.sheet td{font-size:.97rem;word-break:keep-all;overflow-wrap:anywhere}
+.sheet ol,.sheet ul{margin:0;padding-left:1.25em;display:grid;gap:6px}
+.sheet table{min-width:0;font-size:inherit}
+.sheet th{position:static;font-size:.86rem}
+.sheet td:first-child{font-weight:700;width:34%}
+.sheet .when td:first-child{width:18%;white-space:nowrap}
+.sheet tbody tr:hover{background:none}
+.sheet .note5{font-size:.86rem;color:var(--muted);margin-top:8px}
+.five{list-style:none;padding:0!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px!important;margin-top:8px!important}
+.five li{background:var(--soft);padding:8px 10px;font-size:.88rem;font-weight:700}
+.five small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+.today{list-style:none;padding:12px 16px!important;border:2px solid var(--accent)}
+.today label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.today input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:var(--accent)}
+.sg-links{max-width:860px;margin-top:32px}
+@media (max-width:640px){.sheet{padding:20px 16px}.five{grid-template-columns:1fr}.sheet .when td:first-child{width:26%}}
+@page{size:A4;margin:12mm 14mm}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#1b1b1b;--muted:#444;--line:#bbb;--soft:#f1f1f1;--accent:#24407a;--band-soft:#dfe5f0;--sun:#f3cf5c;--hl:#f6df8f;color-scheme:light}
+  html,body{background:#fff}
+  .side,.pagehead,.sg-top,.sg-links,.theme-tg,.toc,.totop,footer{display:none!important}
+  .wrap,.wrap.shell{display:block;max-width:none;padding:0}
+  .sheet{max-width:none;margin:0!important;padding:0;border:0;break-inside:avoid}
+  .sheet+.sheet{break-before:page}
+  .sheet p,.sheet li,.sheet td{font-size:11pt;line-height:1.6}
+  .sheet h2{font-size:18pt}.sheet h3{font-size:13pt;margin:17pt 0 6pt}
+  .sheet th,.sheet .pg,.sheet .note5,.five small{font-size:9.5pt}
+  .five li{font-size:10.5pt;min-height:52mm;background:#fff;border:1px solid #999}
+  .sheet a{color:inherit;text-decoration:none}
+  .tbl{overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261222a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">처음이라면</span><p class="ph-title">스타트 가이드</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<div class="sg-top">
+  <p>영화·영상과를 처음 준비하는 학생이 가장 먼저 읽는 두 장입니다. 이것만 읽고 바로 시작해도 됩니다.</p>
+  <button type="button" class="btn" id="pr">A4 2쪽으로 인쇄</button>
+</div>
+
+<article class="sheet">
+  <p class="pg">영화·영상과 스타트 가이드 · 1쪽</p>
+  <h2>오늘 시작하기</h2>
+
+  <h3>먼저 알아둘 것 세 가지</h3>
+  <ol>
+    <li>실기 전형은 <b>실기를 70~80%</b> 보는 곳이 많다.</li>
+    <li>같은 영화과라도 <b>시험이 다르다</b>. 가고 싶은 대학의 유형부터 확인하자.</li>
+    <li>면접 답은 <b>2주~한 달</b> 준비한 선배가 많았다. 하지만 영화를 보고 내 생각을 쌓는 데는 <b>1년</b>이 걸린다.</li>
+  </ol>
+
+  <h3>대학마다 시험이 이렇게 다르다</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>시험 유형</th><th>대학 (2027학년도 기준)</th></tr></thead>
+    <tbody>
+      <tr><td>이야기 만들어 말하기</td><td>숭실대, 성결대, 동아방송예대</td></tr>
+      <tr><td>글쓰기</td><td>세종대, 한예종, 국민대, 단국대, 서울예대</td></tr>
+      <tr><td>시나리오 분석</td><td>서경대(1단계), 수원대, 용인대, 서일대</td></tr>
+      <tr><td>장면 구성</td><td>청주대</td></tr>
+      <tr><td>공개 문항으로 묻고 답하기</td><td>대진대</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note5">대표 유형만 적었다. 시험 방식은 해마다 바뀌니 지원하는 해의 모집요강을 꼭 다시 확인하자.</p>
+
+  <h3>매주 할 것</h3>
+  <ul>
+    <li><b>매일 보기.</b> 장편이 어려운 날은 단편 하나라도 본다. 서경대에 합격한 선배는 600편 가까이 봤다.</li>
+    <li><b>본 날 다섯 줄 쓰기.</b> 아래 다섯 칸이면 충분하다.</li>
+    <li><b>주 1회 장면 분석, 2주에 1회 에세이.</b> 많이 봐도 내 생각이 정리되지 않으면 시험장에서 말이 나오지 않는다.</li>
+    <li><b>쓴 글을 소리 내어 1분 말하기.</b> 글을 잘 쓰는 것과 말로 전하는 것은 다르다.</li>
+  </ul>
+  <ol class="five" aria-label="본 날 쓰는 다섯 줄">
+    <li>1. 제목<small>감독, 본 날짜</small></li>
+    <li>2. 한 줄 줄거리<small>누가 무엇을 하는 이야기</small></li>
+    <li>3. 좋았던 장면<small>딱 하나만</small></li>
+    <li>4. 왜 좋았나<small>조명·카메라·소리</small></li>
+    <li>5. 내 생각<small>한 문장</small></li>
+  </ol>
+</article>
+
+<article class="sheet">
+  <p class="pg">영화·영상과 스타트 가이드 · 2쪽</p>
+  <h2>1년 계획과 나의 무기</h2>
+
+  <h3>언제 무엇을 할까</h3>
+  <div class="tbl"><table class="when">
+    <thead><tr><th>시기</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>겨울방학</td><td>매일 보기 습관 만들기, 기초 용어 익히기, 깊이 볼 감독 1명 정하기</td></tr>
+      <tr><td>3~6월</td><td>작품 1편 만들기, 영화제·공모전에 내 보기, 에세이 쌓기</td></tr>
+      <tr><td>7~8월</td><td>지원 대학 정하기, 그 대학 유형으로 시간 재고 연습하기</td></tr>
+      <tr><td>9월</td><td>예상 질문 답 정리, 모의면접, 지원 학교 학생 작품 보기</td></tr>
+      <tr><td>10월~</td><td>실기와 면접. 끝나면 24시간 안에 복기 쓰기</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note5">늦게 시작했다면 지금 시기의 할 일부터 하되, 매일 보기와 다섯 줄 쓰기는 꼭 함께 하자.</p>
+
+  <h3>특성화고 학생이라면</h3>
+  <ul>
+    <li><b>실기 전형을 중심에 두자.</b> 2026학년도 특성화고 전형 합격선을 보면, 교과로 뽑은 영화영상학과는 용인대 1.50, 대진대 1.74등급이었고 실기로 뽑은 성결대는 3.20등급이었다. 특별전형과 학종도 버리지 말고 함께 쓴다.</li>
+    <li><b>“많이 찍었다”로는 부족하다.</b> 영상을 배운 특성화고 지원자도 많다. 작품마다 카드 한 장을 만들자.<br>역할 / 러닝타임 / 씬 수 / 쓴 장비 / 왜 그렇게 찍었나 / 다시 한다면</li>
+    <li><b>이 세 질문은 꼭 준비하자.</b> 왜 특성화고에 갔나? 왜 이 학과인가? 왜 이 전형으로 지원했나?</li>
+  </ul>
+  <p class="note5">합격선은 용인대·대진대가 50% 컷, 성결대가 70% 컷이라 기준이 다르고, 모두 2명을 뽑은 전형이라 해마다 크게 달라질 수 있다.</p>
+
+  <h3>오늘 할 일</h3>
+  <ul class="today" id="today">
+    <li><label><input type="checkbox"><span>영화 한 편(또는 단편 하나) 보기</span></label></li>
+    <li><label><input type="checkbox"><span>다섯 줄 쓰기</span></label></li>
+    <li><label><input type="checkbox"><span>가고 싶은 대학 한 곳의 시험 유형 찾아보기</span></label></li>
+  </ul>
+</article>
+
+<section class="sg-links">
+  <h2>다음에 볼 곳</h2>
+  <p class="sec-sub">다 읽으려 하지 말고, 지금 필요한 것 하나만 고르세요.</p>
+  <div class="cards">
+    <a class="cardlink" href="../silgi/types.html"><h3>내 대학은 무슨 시험?</h3><p>대학별 실기 유형, 시간, 배점.</p></a>
+    <a class="cardlink" href="../silgi/method.html"><h3>장면 분석·글쓰기 방법</h3><p>분석 시트와 말하는 순서.</p></a>
+    <a class="cardlink" href="../silgi/reviews.html"><h3>선배들은 어떻게 봤나</h3><p>실제 받은 질문과 답.</p></a>
+    <a class="cardlink" href="../media/special.html"><h3>특성화고 전형</h3><p>대학별 모집 인원과 합격선.</p></a>
+    <a class="cardlink" href="../guide/"><h3>면접이 다가왔다면</h3><p>4주 전부터 하는 면접 준비 순서.</p></a>
+    <a class="cardlink" href="../media/"><h3>학종으로 간다면</h3><p>학생부종합 면접후기와 일정.</p></a>
+  </div>
+</section>
+</main>
+</div>
+<script>
+document.getElementById('pr').onclick=()=>window.print();
+// 오늘 할 일 체크는 이 브라우저에만 저장
+document.querySelectorAll('#today input').forEach((c,i)=>{const k='start-today-'+i;
+  try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}})});
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ if(typeof JG!=='undefined')scopeArr(JG,r=>r.u);
 if(typeof EX!=='undefined')scopeArr(EX,e=>e.u);
 if(typeof OPENQ!=='undefined')scopeArr(OPENQ,e=>e.u);
 if(typeof D!=='undefined')scopeArr(D,r=>r.u);
-if(typeof PRACTICE!=='undefined')Object.keys(PRACTICE).forEach(k=>{if(isJM(PRACTICE[k].u)!==(SCOPE==='jm'))delete PRACTICE[k]});
+if(typeof PRACTICE!=='undefined'&&SCOPE!=='all')Object.keys(PRACTICE).forEach(k=>{if(isJM(PRACTICE[k].u)!==(SCOPE==='jm'))delete PRACTICE[k]});
 // 페이지 사이 링크: 전문대 탭에서는 전문대 쪽 페이지로, 학교와 상관없는 페이지는 4년제 실기 탭 것을 씁니다
 const LNK=SCOPE==='jm'
   ?{types:'silgi.html',exams:'silgi-exams.html',reviews:'silgi-reviews.html',glossary:'../silgi/glossary.html',method:'../silgi/method.html',interview:'../silgi/interview.html'}

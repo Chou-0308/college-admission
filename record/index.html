@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko" data-scope="all">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연도별 합격 복기 · 복기 · 모의면접</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/note.css?v=20261224a">
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261224a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">복기 · 모의면접</span><p class="ph-title">연도별 합격 복기</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<header class="read">
+  <p class="eyebrow">실기 복기 · 기출 · 4년제와 전문대</p>
+  <h1>연도별 합격 복기</h1>
+  <p class="lede">사이트에 흩어져 있던 실기 합격 복기와 자가진단을 <b>학년도별로</b> 다시 묶었습니다. 답까지 모두 보려면 각 카드의 링크를 누르세요.</p>
+</header>
+
+<section id="overview">
+<h2>한눈에 보기</h2>
+<p class="sec-sub" id="ov-sub"></p>
+<div class="tbl"><table id="ov"></table></div>
+<p class="fine" id="ov-gap"></p>
+</section>
+
+<section id="uni">
+<h2>같은 대학, 해마다</h2>
+<p class="sec-sub">대학을 고르면 해마다 어떤 유형으로 무엇이 나왔는지 최근 순서로 보여 줍니다. 기출문제와 복기를 함께 모았습니다.</p>
+<div class="row"><select id="us" aria-label="대학"></select><span class="count" id="un"></span></div>
+<div class="ucols" id="ul" style="margin-top:14px"></div>
+</section>
+
+<section id="qtype">
+<h2>해마다 많이 물은 것</h2>
+<p class="sec-sub">질문이 적힌 복기만 세었습니다. 기록이 적은 해는 우연일 수 있으니 순서보다 <b>해마다 빠지지 않는 유형</b>을 보세요.</p>
+<div class="tbl"><table id="qt" style="min-width:640px"></table></div>
+</section>
+
+<div id="years"></div>
+
+<section id="add">
+<h2>새 복기 보태기</h2>
+<div class="wb"><ol>
+<li>시험을 보고 나온 날, <a href="mock.html#real">시험 복기 적기</a>에 적어 저장합니다.</li>
+<li><a href="list.html">모의면접 기록</a>에서 ‘글자로 복사’나 파일로 내보내 선생님께 전합니다.</li>
+<li>선생님이 이름과 알아볼 수 있는 내용을 지운 뒤 사이트에 올리면 이 페이지의 해당 학년도에 저절로 들어갑니다.</li>
+</ol>
+<p>합격하지 못한 시험의 복기도 똑같이 도움이 됩니다.</p></div>
+</section>
+
+</main>
+</div>
+<script src="../assets/config.js?v=20261224a"></script>
+<script src="../assets/store.js?v=20261224a"></script>
+<script src="../silgi/data/boki.js?v=20261224a"></script>
+<script src="../silgi/data/jindan.js?v=20261224a"></script>
+<script src="../silgi/data/exams.js?v=20261224a"></script>
+<script src="../silgi/silgi.js?v=20261224a"></script>
+<script src="js/years.js?v=20261224a"></script>
+</body>
+</html>

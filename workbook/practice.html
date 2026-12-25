@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>문제 뽑기 · 영화과 입시 자료집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/note.css?v=20261224a">
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261224a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">영화과 입시 자료집</span><p class="ph-title">문제 뽑기</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<header class="read">
+  <p class="eyebrow">자료집 문제 30개 · 기출과 연습 세트</p>
+  <h1>시간을 재고, 바로 채점하기</h1>
+  <p class="lede">뽑고, 준비하고, 말하고, 점수를 저장합니다. 일주일 뒤 같은 문제를 다시 풀면 <b>지난 점수와 나란히</b> 보입니다.</p>
+</header>
+
+<section id="draw">
+<h2>문제 뽑기</h2>
+<p class="sec-sub">유형을 고르고 뽑으세요. 아직 안 푼 문제가 먼저 나옵니다. 실제 시험 시간에 맞춘 타이머가 준비와 말하기를 차례로 잽니다.</p>
+<div class="gen">
+  <div class="seg" id="ty" role="group" aria-label="유형"></div>
+  <div class="row"><select id="src" aria-label="문제 범위"></select><button type="button" class="btn" id="pick">문제 뽑기</button><select id="one" aria-label="문제 직접 고르기"></select></div>
+</div>
+</section>
+
+<section id="work" hidden style="margin-top:24px">
+<div class="gen" style="max-width:900px">
+  <div class="pr-h"><h3 id="nm"></h3><span class="small" id="mt"></span></div>
+  <div class="pr-p fig-in" id="pb"></div>
+  <p class="small" id="old"></p>
+  <ol class="stepbar" id="sb" aria-label="순서"></ol>
+  <div class="ctrl"><span class="timer" id="tm" role="timer" aria-label="남은 시간"></span><button type="button" class="btn" id="tgo">시작</button><button type="button" class="btn ghost" id="nx">넘어가기</button><button type="button" class="clear" id="re">처음으로</button><span class="small" id="tl" role="status"></span></div>
+  <div id="recwrap"><div class="recbox" id="rec"></div><p class="small">말하기를 시작하면 녹음도 함께 켜집니다. 마이크를 허용하지 않아도 타이머는 그대로 씁니다.</p></div>
+  <label class="fld"><span>내 답 <small>쓰기 답안이나 말할 순서를 적으세요. 비워 두어도 됩니다.</small></span><textarea class="ta" id="ans" rows="5"></textarea></label>
+</div>
+<div class="gen" id="score" style="max-width:900px;margin-top:14px;scroll-margin-top:70px">
+  <div class="pr-h"><h3>자기 채점</h3><span class="score" id="sm">–</span><span class="small" id="sr"></span></div>
+  <div class="tbl"><table class="rub"><thead><tr><th>항목</th><th>4점</th><th>2점</th><th>0점</th></tr></thead><tbody id="rb"></tbody></table></div>
+  <p class="small" id="lastck"></p>
+  <label class="fld"><span>다음에 고칠 것 하나</span><input type="text" id="fixn"></label>
+  <div class="ctrl"><button type="button" class="btn" id="save" disabled>점수 저장</button><button type="button" class="btn ghost" id="ansbtn">해설 보기</button><button type="button" class="btn ghost" id="subm" hidden>선생님께 제출</button><span class="msg" id="msg" role="status"></span></div>
+  <div class="ansbox" id="ansbox" hidden></div>
+</div>
+</section>
+
+<section id="hist-s">
+<h2>지난 점수</h2>
+<div id="hist"></div>
+</section>
+
+<section id="backup">
+<h2>기록 옮기기</h2>
+<div id="bk"></div>
+</section>
+
+</main>
+</div>
+<script src="../assets/config.js?v=20261224a"></script>
+<script src="../assets/store.js?v=20261224a"></script>
+<script src="../assets/rubric.js?v=20261224a"></script>
+<script src="../assets/rec.js?v=20261224a"></script>
+<script src="data/problems.js?v=20261224a"></script>
+<script src="../silgi/data/exams.js?v=20261224a"></script>
+<script src="js/practice.js?v=20261224a"></script>
+</body>
+</html>

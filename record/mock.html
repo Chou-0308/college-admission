@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko" data-scope="all">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모의면접 하기 · 복기 · 모의면접</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/note.css?v=20261224a">
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261224a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">복기 · 모의면접</span><p class="ph-title">모의면접 하기</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<header class="read">
+  <p class="eyebrow">질문 고르기 → 면접 → 채점 → 저장</p>
+  <h1>모의면접 하기</h1>
+  <p class="lede">질문을 고르고 시작하면 한 문항씩 크게 보여 주고 시간을 잽니다. 끝나면 답과 점수를 남겨 두고 <b>다음 면접과 비교</b>하세요. 혼자서도, 면접관과 함께도 됩니다.</p>
+</header>
+
+<div class="trackbox read"><b>기록은 이 브라우저에만 저장됩니다.</b> 공개된 사이트라 서버에 모으지 않습니다. 이름 대신 별칭(예: 연출A)을 쓰고, 다른 기기로 옮길 때는 <a href="list.html#backup">파일로 내보내세요</a>.</div>
+
+<section id="setup">
+<h2 id="s-h">준비</h2>
+<div class="box">
+  <div class="seg" id="kind" role="group" aria-label="무엇을 적나요"><button type="button" data-v="mock">모의면접</button><button type="button" data-v="real">실제 시험 복기</button></div>
+  <div class="form two">
+    <label class="fld"><span>누구의 기록인가요 <small>별칭</small></span><input id="who" list="whos" autocomplete="off" placeholder="예: 나, 연출A"><datalist id="whos"></datalist></label>
+    <label class="fld"><span>대학·학과</span><input id="univ" list="univs" autocomplete="off" placeholder="예: 서경대"><datalist id="univs"></datalist></label>
+    <label class="fld"><span>면접·실기 유형</span><select id="kt"></select></label>
+    <label class="fld"><span>지원 학년도</span><select id="yr"></select></label>
+    <label class="fld"><span>날짜</span><input type="date" id="date"></label>
+    <label class="fld" id="iv-w"><span>면접관 <small>별칭, 없으면 비워 두기</small></span><input id="iv" autocomplete="off"></label>
+  </div>
+</div>
+<div class="box" id="qbox">
+  <div class="pr-h"><h3>질문 고르기</h3><b id="qn"></b></div>
+  <div class="row"><select id="qg" aria-label="질문 묶음"></select><button type="button" class="btn ghost" id="q5">이 묶음에서 5개 뽑기</button><button type="button" class="btn ghost" id="qmix">골고루 8개 뽑기</button><button type="button" class="clear" id="q0">모두 빼기</button></div>
+  <ul class="qpickl" id="ql"></ul>
+  <form class="row" id="qa-f"><input type="search" id="qa-i" aria-label="질문 직접 쓰기" placeholder="질문 직접 쓰기 (생기부, 내 작품에 대해)"><button type="submit" class="btn ghost">넣기</button></form>
+  <div id="qsel"></div>
+  <div class="ctrl" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="start">면접 시작</button><button type="button" class="btn ghost" id="direct">면접은 끝났고 기록만 적기</button></div>
+</div>
+</section>
+
+<section id="live" hidden>
+<h2>면접 중</h2>
+<div class="gen">
+  <div class="pr-h"><span class="small" id="lv-i"></span><span class="timer" id="lv-t" role="timer">00:00</span><span class="small" id="lv-all"></span></div>
+  <p class="big-q" id="lv-q"></p>
+  <div class="recbox" id="rec"></div>
+  <div class="mk" id="lv-m" role="group" aria-label="답은 어땠나요"><button type="button" data-m="2">잘함</button><button type="button" data-m="1">보통</button><button type="button" data-m="0">막힘</button></div>
+  <label class="fld"><span>즉석 꼬리질문과 반응 <small>면접관이 적어요</small></span><textarea class="ta" id="lv-f" rows="2"></textarea></label>
+  <div class="ctrl"><button type="button" class="btn" id="lv-n">다음 질문</button><button type="button" class="btn ghost" id="lv-p">앞 질문</button><button type="button" class="clear" id="lv-e">끝내고 정리하기</button></div>
+</div>
+</section>
+
+<section id="write" hidden>
+<h2 id="w-h">정리하고 저장하기</h2>
+<div class="box" id="realbox" hidden>
+  <h3>시험은 어땠나요</h3>
+  <p class="small">이름, 수험번호, 다른 수험생이나 면접관을 알아볼 수 있는 내용은 쓰지 마세요.</p>
+  <div class="form">
+    <label class="fld"><span>진행 순서 <small>대기, 입실, 인원, 걸린 시간</small></span><textarea id="r-pr" rows="2"></textarea></label>
+    <label class="fld"><span>받은 문제 <small>기억나는 대로 자세히</small></span><textarea id="r-p" rows="3"></textarea></label>
+    <label class="fld"><span>준비 시간에 한 일</span><textarea id="r-do" rows="2"></textarea></label>
+    <label class="fld"><span>내가 한 이야기·분석</span><textarea id="r-a" rows="3"></textarea></label>
+    <label class="fld"><span>끊긴 곳, 분위기가 바뀐 순간</span><textarea id="r-cut" rows="2"></textarea></label>
+    <label class="fld"><span>결과</span><select id="r-res"><option value="">아직 모름</option><option>최초합</option><option>충원합</option><option>불합</option></select></label>
+  </div>
+</div>
+<div class="box">
+  <div class="pr-h"><h3>질문과 답</h3><button type="button" class="btn ghost" id="addq">질문 더하기</button></div>
+  <div id="rows"></div>
+</div>
+<div class="box" id="rubbox">
+  <h3>채점</h3>
+  <p class="small">나와 면접관이 따로 매긴 뒤 비교하세요. 한쪽만 채워도 됩니다.</p>
+  <div class="tbl"><table class="rub fit" style="min-width:0"><thead><tr><th>항목</th><th>나</th><th>면접관</th></tr></thead><tbody id="rb"></tbody></table></div>
+  <p id="rbs" class="small" role="status"></p>
+</div>
+<div class="box">
+  <div class="form">
+    <label class="fld"><span>잘한 점</span><textarea id="good" rows="2"></textarea></label>
+    <label class="fld"><span>다음에 고칠 것 하나</span><textarea id="fix" rows="2"></textarea></label>
+    <label class="fld"><span>영상·녹음 주소나 메모 <small>선택</small></span><input id="memo"></label>
+  </div>
+  <div class="ctrl" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn" id="save">저장하기</button><button type="button" class="btn ghost" id="subm" hidden>선생님께 제출</button><button type="button" class="clear" id="drop">저장하지 않고 버리기</button><span class="msg" id="msg" role="status"></span></div>
+</div>
+</section>
+
+</main>
+</div>
+<script src="../assets/config.js?v=20261224a"></script>
+<script src="../assets/store.js?v=20261224a"></script>
+<script src="../assets/rubric.js?v=20261224a"></script>
+<script src="../assets/rec.js?v=20261224a"></script>
+<script src="data/qbank.js?v=20261224a"></script>
+<script src="../silgi/data/boki.js?v=20261224a"></script>
+<script src="../silgi/data/jindan.js?v=20261224a"></script>
+<script src="../silgi/silgi.js?v=20261224a"></script>
+<script src="js/mock.js?v=20261224a"></script>
+</body>
+</html>

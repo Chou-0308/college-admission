@@ -1,24 +1,26 @@
 // 합격 복기 탐색기
-// 주소 뒤에 ?u=대학&k=실기유형&s=자료(합격 복기|자가진단|복기(결과 미기재))&p=수험생(A~H)&q=검색어 를 붙이면 필터가 걸린 채로 열립니다.
-const st={q:'',u:'',k:'',s:'',p:''};
+// 주소 뒤에 ?u=대학&y=학년도&k=실기유형&s=자료(합격 복기|자가진단|복기(결과 미기재))&p=수험생(A~H)&q=검색어 를 붙이면 필터가 걸린 채로 열립니다.
+const st={q:'',u:'',y:'',k:'',s:'',p:''};
 (function(){
   const P=new URLSearchParams(location.search);
   Object.keys(st).forEach(k=>{const v=P.get(k);if(v)st[k]=v});
   const us=[...new Set(RECAPS.map(r=>r.u))].sort((a,b)=>a.localeCompare(b,'ko'));
   const ks=[...new Set(RECAPS.flatMap(r=>r.k))];
+  const ys=[...new Set(RECAPS.map(r=>r.y))].sort().reverse();
   const ps=[...new Set(RECAPS.map(r=>r.s).filter(Boolean))].sort();
   // 자료 구분 버튼은 이 탭에 있는 자료로 만듭니다
   const SRC=['합격 복기','복기(결과 미기재)','자가진단'];
   const srcs=[...new Set(RECAPS.map(r=>r.src))].sort((a,b)=>(SRC.indexOf(a)+99)%99-(SRC.indexOf(b)+99)%99);
   $('#fs').innerHTML=['',...srcs].map(v=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${v?esc(v):'전체'}</button>`).join('');
   $('#fu').innerHTML='<option value="">전체 대학</option>'+us.map(u=>`<option>${esc(u)}</option>`).join('');
+  $('#fy').innerHTML='<option value="">전체 학년도</option>'+ys.map(y=>`<option value="${y}">${y}학년도 (${RECAPS.filter(r=>r.y===y).length})</option>`).join('');
   $('#fk').innerHTML='<option value="">전체 실기 유형</option>'+ks.map(k=>`<option>${esc(k)}</option>`).join('');
   $('#fp').innerHTML='<option value="">모든 수험생</option>'+ps.map(p=>`<option value="${p}">수험생 ${p} (${RECAPS.filter(r=>r.s===p).length}곳)</option>`).join('');
-  const sync=()=>{$('#q').value=st.q;$('#fu').value=st.u;$('#fk').value=st.k;$('#fp').value=st.p;
+  const sync=()=>{$('#q').value=st.q;$('#fu').value=st.u;$('#fy').value=st.y;$('#fk').value=st.k;$('#fp').value=st.p;
     $('#fs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.s?'true':'false'))};
   sync();
   $('#q').addEventListener('input',e=>{st.q=e.target.value.trim();render()});
-  [['u','#fu'],['k','#fk'],['p','#fp']].forEach(([k,s])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;render()}));
+  [['u','#fu'],['y','#fy'],['k','#fk'],['p','#fp']].forEach(([k,s])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;render()}));
   $('#fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.s=b.dataset.v;sync();render()});
   $('#clr').onclick=()=>{Object.keys(st).forEach(k=>st[k]='');sync();render()};
   document.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(!a)return;e.preventDefault();
@@ -31,7 +33,7 @@ function render(){
   const P=new URLSearchParams();Object.keys(st).forEach(k=>{if(st[k])P.set(k,st[k])});
   try{history.replaceState(null,'',P.toString()?'?'+P:location.pathname)}catch(e){}
   const q=st.q.toLowerCase();
-  const res=RECAPS.filter(r=>(!st.u||r.u===st.u)&&(!st.k||r.k.includes(st.k))&&(!st.s||r.src===st.s)&&(!st.p||r.s===st.p)
+  const res=RECAPS.filter(r=>(!st.u||r.u===st.u)&&(!st.y||r.y===st.y)&&(!st.k||r.k.includes(st.k))&&(!st.s||r.src===st.s)&&(!st.p||r.s===st.p)
     &&(!q||[r.u,r.d,r.t,r.st,r.pr,r.p,...arr(r.a),...arr(r.n),...arr(r.prep),...r.k,...r.qa.flat()].join(' ').toLowerCase().includes(q)));
   $('#cnt').textContent=`${res.length}건`;
   const open=!!(st.q||st.u||st.p)&&res.length<=8;

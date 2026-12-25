@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모의면접 기록 · 복기 · 모의면접</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/note.css?v=20261224a">
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261224a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">복기 · 모의면접</span><p class="ph-title">모의면접 기록</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<header class="read">
+  <p class="eyebrow">모의면접 · 실제 시험 복기</p>
+  <h1>모의면접 기록</h1>
+  <p class="lede">저장해 둔 모의면접과 시험 복기를 모아 봅니다. 회차마다 점수가 어떻게 바뀌었는지, 어떤 질문에서 자꾸 막히는지 보세요.</p>
+</header>
+
+<div id="demo" class="trackbox read" hidden></div>
+<section id="records">
+<h2>저장한 기록</h2>
+<div class="tools static" style="max-width:900px">
+  <div class="row"><input type="search" id="q" aria-label="기록 검색" placeholder="질문, 답, 고칠 것으로 찾기"><select id="f-k" aria-label="구분"></select><select id="f-w" aria-label="별칭"></select><select id="f-u" aria-label="대학"></select><select id="f-y" aria-label="학년도"></select></div>
+  <div class="row"><span class="count" id="cnt"></span><a class="btn" href="mock.html">모의면접 하기</a><a class="btn ghost" href="mock.html#real">시험 복기 적기</a></div>
+</div>
+<div class="list" id="list" style="max-width:900px"></div>
+</section>
+<section id="compare">
+<h2>점수 비교</h2>
+<div id="cmp"></div>
+</section>
+<section id="again">
+<h2>막힌 질문만 다시</h2>
+<p class="sec-sub">‘막힘’이나 ‘보통’으로 표시한 질문입니다. 나중에 같은 질문에 ‘잘함’을 표시하면 여기서 빠집니다.</p>
+<div id="weak"></div>
+</section>
+<section id="backup">
+<h2>기록 옮기기</h2>
+<div id="bk"></div>
+</section>
+
+</main>
+</div>
+<script src="../assets/config.js?v=20261224a"></script>
+<script src="../assets/store.js?v=20261224a"></script>
+<script src="../assets/rubric.js?v=20261224a"></script>
+<script src="js/list.js?v=20261224a"></script>
+</body>
+</html>

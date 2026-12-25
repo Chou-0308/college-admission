@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영화 기록장 · 영화과 입시 자료집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/note.css?v=20261224a">
+</head>
+<body>
+<div class="wrap shell">
+<aside class="side" id="side" data-root="../" aria-label="페이지 이동"></aside>
+<script src="../assets/nav.js?v=20261224a"></script>
+<main class="main">
+<div class="pagehead"><span class="ph-grp">영화과 입시 자료집</span><p class="ph-title">영화 기록장</p><span class="ph-blk" aria-hidden="true"></span></div>
+
+<header class="read">
+  <p class="eyebrow">2부 · 감상 카드</p>
+  <h1>본 날 다섯 줄</h1>
+  <p class="lede">실기장에서 꺼낼 말은 여기 적은 장면에서 나옵니다. 볼 영화는 <a href="part2.html#s2-4">영화 보기</a>에서 고르세요.</p>
+</header>
+
+<div class="strip" id="st" style="max-width:820px"></div>
+<section id="write">
+<h2>오늘 본 영화 쓰기</h2>
+<p class="sec-sub">단편 하나나 장면 하나도 괜찮습니다. 다 채우지 못해도 저장됩니다.</p>
+<form class="form two" id="lf">
+  <label class="fld"><span>제목</span><input id="f-t" list="flist" autocomplete="off"><datalist id="flist"></datalist></label>
+  <label class="fld"><span>감독, 연도</span><input id="f-d" autocomplete="off"></label>
+  <p class="small full" id="tip" role="status"></p>
+  <label class="fld full"><span>한 줄 줄거리 <small>누가 무엇을 하려는 이야기</small></span><textarea id="f-plot" rows="2"></textarea></label>
+  <label class="fld full"><span>좋았던 장면 <small>딱 하나</small></span><textarea id="f-scene" rows="2"></textarea></label>
+  <label class="fld full"><span>왜 좋았나 <small>빛·카메라·소리·배우 중 하나로</small></span><textarea id="f-why" rows="3"></textarea></label>
+  <label class="fld full"><span>내 생각 <small>한 문장</small></span><textarea id="f-mine" rows="2"></textarea></label>
+  <label class="fld"><span>본 날짜</span><input type="date" id="f-date"></label>
+  <div class="ctrl full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="submit" class="btn" id="save">기록 저장</button><button type="button" class="btn ghost" id="cancel" hidden>고치기 그만두기</button><span class="msg" id="msg" role="status"></span></div>
+</form>
+</section>
+<section id="mylog">
+<h2>내 기록</h2>
+<div class="row" style="max-width:820px"><input type="search" id="q" aria-label="기록 검색" placeholder="제목, 감독, 장면으로 찾기"></div>
+<div class="list" id="list" style="max-width:900px"></div>
+</section>
+<section id="backup">
+<h2>기록 옮기기</h2>
+<div id="bk"></div>
+</section>
+
+</main>
+</div>
+<script src="../assets/config.js?v=20261224a"></script>
+<script src="../assets/store.js?v=20261224a"></script>
+<script src="data/films.js?v=20261224a"></script>
+<script src="js/log.js?v=20261224a"></script>
+</body>
+</html>

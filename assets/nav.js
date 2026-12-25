@@ -3,18 +3,41 @@
 // ▶ 같은 계열이라도 학종(면접)과 실기는 폴더를 나눕니다: media/ = 학종·면접, silgi/ = 실기, jeonmun/ = 전문대 면접
 // ▶ 4년제 / 전문대 구분: 전문대학(교육부 분류, 전문대학포털·각 대학 모집요강으로 확인)은 아래 목록에 이름 앞부분을 넣습니다.
 //   4년제 탭(media/, silgi/)은 전문대를 빼고, 전문대 탭(jeonmun/)은 전문대만 보여 줍니다. 페이지의 <html data-scope="jm">가 전문대 탭 표시
+//   복기 · 모의면접(record/)처럼 둘 다 보여 줄 페이지는 <html data-scope="all">
 const JM_NAMES=["서울예","동아방송","백석예","백석문화","서일대","계원","대림대","연성대","청강","한국영상","용인예술","경민대","경인여","명지전문","유한대","인덕대","두원","부천대","제주한라","부산경상","부산과학기술","부산보건","울산과학","재능대","전주기전","전주비전","영남이공","영진","대덕대","대전과학기술","구미대","계명문화","국제대","마산대","수성대","창원문성","조선이공","제주관광","충청대","경기과학기술","동서울","백석문화"];
 const isJM=u=>JM_NAMES.some(n=>String(u||'').startsWith(n));
-const SCOPE=document.documentElement.dataset.scope==='jm'?'jm':'4';
+const SCOPE=['jm','all'].includes(document.documentElement.dataset.scope)?document.documentElement.dataset.scope:'4';
 // 배열에서 지금 탭에 맞지 않는 학교 항목을 빼기(f: 항목 → 학교 이름)
-const scopeArr=(a,f)=>{if(!Array.isArray(a))return;for(let i=a.length-1;i>=0;i--)if(isJM(f(a[i]))!==(SCOPE==='jm'))a.splice(i,1)};
-const scopeObj=o=>{if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(isJM(k)!==(SCOPE==='jm'))delete o[k]})};
+const scopeArr=(a,f)=>{if(!Array.isArray(a)||SCOPE==='all')return;for(let i=a.length-1;i>=0;i--)if(isJM(f(a[i]))!==(SCOPE==='jm'))a.splice(i,1)};
+const scopeObj=o=>{if(o&&typeof o==='object'&&SCOPE!=='all')Object.keys(o).forEach(k=>{if(isJM(k)!==(SCOPE==='jm'))delete o[k]})};
 const SITE=[
  {name:"처음이라면",dir:"start/",pages:[
   ["index.html","스타트 가이드"],
  ]},
  {name:"공통 · 면접 준비",dir:"guide/",pages:[
   ["index.html","면접 준비 나침반"],
+ ]},
+ {name:"영화과 입시 자료집",dir:"workbook/",pages:[
+  ["index.html","자료집 쓰는 법"],
+  ["part1.html","1부 대학 고르기"],
+  ["part2.html","2부 영화 보기"],
+  ["story.html","3부 이야기 구술"],
+  ["writing.html","3부 작문"],
+  ["scenario.html","3부 시나리오 분석"],
+  ["scene.html","3부 장면 구성"],
+  ["image.html","3부 이미지 분석"],
+  ["critique.html","3부 영상 비평"],
+  ["interview.html","4부 면접과 내 작품"],
+  ["exam.html","5부 모의시험"],
+  ["answers.html","해설과 출처"],
+  ["practice.html","문제 뽑기"],
+  ["log.html","영화 기록장"],
+  ["print.html","활동지 인쇄"],
+ ]},
+ {name:"복기 · 모의면접",dir:"record/",pages:[
+  ["index.html","연도별 합격 복기"],
+  ["mock.html","모의면접 하기"],
+  ["list.html","모의면접 기록"],
  ]},
  {name:"(4년제) 미디어·영상 · 학종·면접",dir:"media/",pages:[
   ["index.html","개요"],
@@ -61,7 +84,8 @@ const SITE=[
     const cur=!isHub&&dir===g.dir;
     const list=`<ul>${g.pages.map(([f,t])=>`<li><a href="${root}${g.dir}${f}"${cur&&f===file?' aria-current="page"':''}>${t}</a></li>`).join('')}</ul>`;
     // 세부 페이지에서는 지금 보는 전형만 펼치고, 다른 전형은 이름만 보이게 접어 둡니다(누르면 펼쳐짐)
-    if(!isHub&&!cur)return `<details class="side-grp fold"><summary class="side-gt">${g.name}<span class="side-n">${g.pages.length}</span></summary>${list}</details>`;
+    // 첫 화면에서도 페이지가 많은 묶음(9개 이상)은 접어 둡니다
+    if(!cur&&(!isHub||g.pages.length>8))return `<details class="side-grp fold"><summary class="side-gt">${g.name}<span class="side-n">${g.pages.length}</span></summary>${list}</details>`;
     return `<div class="side-grp${cur?' cur':''}"><a class="side-gt" href="${root}${g.dir}">${g.name}</a>${list}</div>`;
   }).join('');
   side.innerHTML=h;
@@ -89,7 +113,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const main=document.querySelector('.main');if(!main||!document.querySelector('.pagehead'))return;
   const jump=main.querySelector('.jump');
   let items=jump?[...jump.querySelectorAll('a[href^="#"]')].map(a=>[a.getAttribute('href').slice(1),a.textContent.trim()])
-    :[...main.querySelectorAll('section[id]')].map(s=>{const h=s.querySelector('h2');return h?[s.id,h.textContent.trim()]:null}).filter(Boolean);
+    :[...main.querySelectorAll('section[id]:not([hidden])')].map(s=>{const h=s.querySelector('h2');return h?[s.id,h.textContent.trim()]:null}).filter(Boolean);
   items=items.filter(([id])=>document.getElementById(id));
   if(items.length<3)return;
   const nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','이 페이지에서');

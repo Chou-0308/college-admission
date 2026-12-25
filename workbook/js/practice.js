@@ -40,7 +40,7 @@
     $('#recwrap').hidden=!cur.talk;sum();old();go(0);
     $('#work').scrollIntoView({block:'start',behavior:'smooth'})}
   function go(i){stop();phase=i;const S=steps();$('#sb').innerHTML=S.map((s,j)=>`<li${j===i?' aria-current="step"':''}>${j+1}. ${s[0]}${s[1]?' '+dur(s[1]):''}</li>`).join('');
-    const last=i===S.length-1;left=S[i][1];$('#tm').textContent=last?'':mmss(left);$('#tm').classList.remove('done');$('#tgo').hidden=last;$('#tgo').textContent=S[i][0]+' 시작';$('#nx').hidden=last;$('#nx').textContent=S[i+1]?S[i+1][0]+'으로 넘어가기':'';
+    const last=i===S.length-1;left=S[i][1];$('#tm').textContent=last?'':mmss(left);$('#tm').classList.remove('done');$('#tgo').hidden=last;$('#tgo').textContent=S[i][0]+' 시작';$('#nx').hidden=last;$('#nx').textContent=S[i+1]?S[i+1][0]+(S[i+1][0]==='말하기'?'로':'으로')+' 넘어가기':'';
     if(last)$('#nx').hidden=true;$('#tl').textContent=last?'아래 채점표에서 점수를 고르세요.':i===0&&!cur.prep?'영화를 다 본 뒤 바로 누르세요.':''}
   function stop(){clearInterval(tick);tick=null}
   function run(){if(tick){stop();left=(end-Date.now())/1000;$('#tgo').textContent='이어서';return}
